@@ -1,0 +1,44 @@
+From c96ef7e884e1ef7e9f0f7ac5149c547d790c537e Mon Sep 17 00:00:00 2001
+From: hangshen <hangshen@qti.qualcomm.com>
+Date: Thu, 6 Aug 2026 16:18:52 +0800
+Subject: [PATCH] sample-image-classification: drop forbidden deps for DDM
+
+Remove ros-jazzy-cv-bridge and ros-jazzy-image-publisher from runtime
+Depends (and the matching exec_depend tags in package.xml) so the DDM
+image does not pull in license-forbidden packages.
+
+Change-Id: If7a318ff67edd2bff449eaa8603d4b29021046f6
+---
+ debian/control | 2 +-
+ package.xml    | 2 --
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/debian/control b/debian/control
+index 0f10b45..3dfe585 100644
+--- a/debian/control
++++ b/debian/control
+@@ -8,5 +8,5 @@ Standards-Version: 3.9.2
+ 
+ Package: ros-jazzy-sample-resnet101
+ Architecture: any
+-Depends: ${python3:Depends}, ${misc:Depends}, ros-jazzy-ament-index-python, ros-jazzy-cv-bridge, ros-jazzy-image-publisher, ros-jazzy-launch-ros, ros-jazzy-qrb-ros-camera (>= 2.0.0), ros-jazzy-qrb-ros-nn-inference (>= 1.1.1), ros-jazzy-qrb-ros-tensor-list-msgs, ros-jazzy-rclcpp-components, ros-jazzy-rclpy, ros-jazzy-sensor-msgs, ros-jazzy-std-msgs
++Depends: ${python3:Depends}, ${misc:Depends}, ros-jazzy-ament-index-python, ros-jazzy-launch-ros, ros-jazzy-qrb-ros-camera (>= 2.0.0), ros-jazzy-qrb-ros-nn-inference (>= 1.1.1), ros-jazzy-qrb-ros-tensor-list-msgs, ros-jazzy-rclcpp-components, ros-jazzy-rclpy, ros-jazzy-sensor-msgs, ros-jazzy-std-msgs
+ Description: Imagenet classifier and general purpose backbone with resnet101 model
+diff --git a/package.xml b/package.xml
+index 3af6e40..fb595d4 100644
+--- a/package.xml
++++ b/package.xml
+@@ -13,10 +13,8 @@
+   <exec_depend>rclpy</exec_depend>
+   <exec_depend>sensor_msgs</exec_depend>
+   <exec_depend>std_msgs</exec_depend>
+-  <exec_depend>cv_bridge</exec_depend>
+   <exec_depend>ament_index_python</exec_depend>
+   <exec_depend>qrb_ros_tensor_list_msgs</exec_depend>
+-  <exec_depend>image_publisher</exec_depend>
+   <exec_depend>qrb_ros_nn_inference</exec_depend>
+   <exec_depend>qrb_ros_camera</exec_depend>
+ 
+-- 
+2.43.0
+
