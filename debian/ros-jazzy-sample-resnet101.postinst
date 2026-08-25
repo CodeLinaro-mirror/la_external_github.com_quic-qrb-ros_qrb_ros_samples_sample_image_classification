@@ -47,7 +47,7 @@ fi
 
 # Download AI model labels
 if ! download_file \
-    "https://raw.githubusercontent.com/quic/ai-hub-models/refs/heads/main/qai_hub_models/labels/imagenet_labels.txt" \
+    "https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt" \
     "$MODEL_DIR/imagenet_labels.txt"; then
     echo "WARNING: could not download imagenet_labels.txt; continuing installation without labels."
 fi
