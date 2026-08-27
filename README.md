@@ -50,42 +50,12 @@ The `sample_resnet101` is a Python-based ROS node that performs image classifica
 
 <table >
   <tr>
-    <th>Development Hardware</th>
-     <td>Qualcomm Dragonwing™ IQ-9075 EVK</td>
-  </tr>
-  <tr>
-    <th>Hardware Overview</th>
-    <th><a href="https://www.qualcomm.com/products/internet-of-things/industrial-processors/iq9-series/iq-9075"><img src="https://s7d1.scene7.com/is/image/dmqualcommprod/dragonwing-IQ-9075-EVK?$QC_Responsive$&fmt=png-alpha" width="160"></a></th>
-  </tr>
-  <tr>
     <th>GMSL Camera Support</th>
     <td>LI-VENUS-OX03F10-OAX40-GM2A-118H(YUV)</td>
   </tr>
 </table>
 
 
-
-
-## ✨ Installation
-
-> [!IMPORTANT]
-> **PREREQUISITES**: The following steps need to be run on **Qualcomm Ubuntu** and **ROS Jazzy**.<br>
-> Reference [Install Ubuntu on Qualcomm IoT Platforms](https://ubuntu.com/download/qualcomm-iot) and [Install ROS Jazzy](https://docs.ros.org/en/jazzy/index.html) to setup environment. <br>
-> For Qualcomm Linux, please check out the [Qualcomm Intelligent Robotics Product SDK](https://docs.qualcomm.com/bundle/publicresource/topics/80-70018-265/introduction_1.html?vproduct=1601111740013072&version=1.4&facet=Qualcomm%20Intelligent%20Robotics%20Product%20(QIRP)%20SDK) documents.
-
-Add Qualcomm IOT PPA for Ubuntu:
-
-```bash
-sudo add-apt-repository ppa:ubuntu-qcom-iot/qcom-ppa
-sudo add-apt-repository ppa:ubuntu-qcom-iot/qirp
-sudo apt update
-```
-
-Install Debian package:
-
-```bash
-sudo apt install ros-jazzy-sample-resnet101
-```
 
 ## 🚀 Usage
 
@@ -94,11 +64,8 @@ sudo apt install ros-jazzy-sample-resnet101
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 launch sample_resnet101 launch_with_image_publisher.py
-or # You can also replace this with a custom image file
-ros2 launch sample_resnet101 launch_with_image_publisher.py image_path:=<your image path>
 or # You can launch with qrb ros camera
-ros2 launch sample_resnet101 launch_with_qrb_ros_camera.py
+ros2 launch sample_resnet101 launch_with_qrb_ros_camera_iq10.py
 ```
 
 When using this launch script, it will use the default parameters:
@@ -167,46 +134,6 @@ Then you can check ROS topics with the name`/resnet101_output` in other shell te
 ros2 topic echo /resnet101_output
 data: 'sunglass
   '
-```
-
-</details>
-
-## 👨‍💻 Build from source
-
-<details>
-  <summary>Build from source details</summary>
-
-Install dependencies
-
-```
-sudo apt install ros-jazzy-rclpy \
-  ros-jazzy-sensor-msgs \
-  ros-jazzy-std-msgs \
-  ros-jazzy-cv-bridge \
-  ros-jazzy-ament-index-python \
-  ros-jazzy-qrb-ros-tensor-list-msgs \
-  python3-opencv \
-  python3-numpy \
-  ros-jazzy-image-publisher \
-  ros-jazzy-qrb-ros-nn-inference \
-  ros-jazzy-qrb-ros-camera \
-  ros-jazzy-image-publisher
-```
-
-Download the source code and build with colcon
-
-```bash
-source /opt/ros/jazzy/setup.bash
-git clone https://github.com/qualcomm-qrb-ros/qrb_ros_samples.git
-cd ai_vision/sample_resnet101
-colcon build
-```
-
-Run and debug
-
-```bash
-source install/setup.bash
-ros2 launch sample_resnet101 launch_with_image_publisher.py
 ```
 
 </details>
