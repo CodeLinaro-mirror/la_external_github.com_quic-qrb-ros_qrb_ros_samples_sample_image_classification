@@ -1,4 +1,4 @@
-# Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+# Copyright (c) Qualcomm Technologies, Inc. All rights reserved.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 """
 ResNet101 post-process ROS2 node with improved safety and lifecycle handling.
