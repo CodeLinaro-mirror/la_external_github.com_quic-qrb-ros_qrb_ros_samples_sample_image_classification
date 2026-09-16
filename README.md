@@ -64,7 +64,8 @@ The `sample_resnet101` is a Python-based ROS node that performs image classifica
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-or # You can launch with qrb ros camera
+export ADSP_LIBRARY_PATH="/usr/lib/rfsa/adsp;/usr/lib/rfsa/adsp/hexagon-v81"
+export CDSP_LIBRARY_PATH="/vendor/dsp/cdsp0;/usr/lib/rfsa/adsp/hexagon-v81"
 ros2 launch sample_resnet101 launch_with_qrb_ros_camera_iq10.py
 ```
 
